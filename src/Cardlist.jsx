@@ -5,13 +5,14 @@ const Cardlist = ({employs})=> {
     
     return (
         <div className='divo'>
-            {employs.map((user , i )=> {
+            {employs.map((user) => {
                 return (
                     <Card 
-                    key = {i}
-                    id = {employs[i].id}
-                    name = {employs[i].name}
-                    work = {employs[i].work}
+                    key = {user.id}
+                    id = {user.id}
+                    name = {user.name}
+                    work = {user.work}
+                    email = {user.email}
                     />
                 );
             } 
