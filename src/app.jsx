@@ -1,40 +1,78 @@
 import React from 'react';
 import Cardlist from './Cardlist';
 import Searchbox from './searchBox';
+import Profile from './Profile';
 import { employs } from './employs';
-import Scroll from './scroll';
 
+const getPathEmployee = () => {
+    const match = window.location.pathname.match(/^\/employee\/(\d+)\/?$/);
+    if (!match) return undefined;
+    return employs.find((employee) => employee.id === Number(match[1]));
+};
 
-class App extends React.Component{
-    constructor(){
+class App extends React.Component {
+    constructor() {
         super();
         this.state = {
-        employs : employs,
-        searchfield : ''
-        }
+            employs,
+            searchfield: '',
+            pathEmployee: getPathEmployee(),
+        };
     }
+
+    componentDidMount() {
+        window.addEventListener('popstate', this.onPopState);
+    }
+
+    componentWillUnmount() {
+        window.removeEventListener('popstate', this.onPopState);
+    }
+
+    onPopState = () => {
+        this.setState({ pathEmployee: getPathEmployee() });
+    };
 
     onSearchChange = (event) => {
-        this.setState({searchfield : event.target.value});
-    }
+        this.setState({ searchfield: event.target.value });
+    };
 
     render() {
+        const { searchfield, pathEmployee } = this.state;
 
-        const filterEmploys = this.state.employs.filter(employs => {
-            return employs.name.toLowerCase().includes(this.state.searchfield.toLowerCase());
-        })
+        // A known /employee/:id path shows that person's own page.
+        if (pathEmployee) {
+            return <Profile employee={pathEmployee} />;
+        }
+
+        // Any other unknown path (e.g. /employee/999) says not found.
+        if (window.location.pathname !== '/') {
+            return (
+                <main className="page">
+                    <p className="empty">
+                        Employee not found.{' '}
+                        <a className="back-link" href="/">← Back to all employees</a>
+                    </p>
+                </main>
+            );
+        }
+
+        const filtered = employs.filter((employee) =>
+            employee.name.toLowerCase().includes(searchfield.toLowerCase()),
+        );
+
         return (
-            <div className='tc '>
-                <h1> Employs of NO.22 Company </h1>
-                <Searchbox searchChange = {this.onSearchChange} />
-                <Scroll>
-                    {filterEmploys.length === 0 ? (
-                        <p>No employees found.</p>
-                    ) : (
-                        <Cardlist employs = {filterEmploys} />
-                    )}
-                </Scroll>
-           </div>
+            <main className="page">
+                <header className="page-header">
+                    <h1>Employees of NO.22 Company</h1>
+                    <p>{employs.length} people</p>
+                </header>
+                <Searchbox searchChange={this.onSearchChange} />
+                {filtered.length === 0 ? (
+                    <p className="empty">No employees found.</p>
+                ) : (
+                    <Cardlist employs={filtered} />
+                )}
+            </main>
         );
     }
 }

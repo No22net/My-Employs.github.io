@@ -1,5 +1,10 @@
 services:
   app:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: my-employees:latest
+    container_name: my-employees
     ports:
       - "8080:80"
+    restart: unless-stopped

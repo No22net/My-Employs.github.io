@@ -1,19 +1,36 @@
 import React from "react";
 import './Card.css'
 
-const Card = ({id , work , name, email}) => {
+const initials = (name) =>
+    name
+        .trim()
+        .split(/\s+/)
+        .map((part) => part[0])
+        .slice(0, 2)
+        .join('')
+        .toUpperCase();
+
+const hasEmail = (email) => Boolean(email) && email.includes('@');
+
+const Card = ({ id, work, name, email, hue, index }) => {
     return (
-        <div className="divi dib tc br3 pa3 ma2 grow bw2 shadow-5">
-            <img src={`https://robohash.org/${encodeURIComponent(name)}?set=set5`} alt={name} />
-            <div >
-                <h2 className="sizeh">{name}</h2>
-                <p className="sizep">{work}</p>
-                {email && email.includes('@') ? <p>{email}</p> : null}
+        <a
+            className="card"
+            href={`/employee/${id}`}
+            style={{ '--hue': hue, '--i': index }}
+            aria-label={`View ${name}'s profile`}
+        >
+            <div className="card-avatar" aria-hidden="true">{initials(name)}</div>
+            <div className="card-main">
+                <h2>{name}</h2>
+                <p className="card-role">{work}</p>
+                {hasEmail(email) && (
+                    <span className="card-email">{email}</span>
+                )}
+                <span className="card-view">View profile →</span>
             </div>
-        </div>
+        </a>
     );
 };
-
-
 
 export default Card;

@@ -1,10 +1,146 @@
-.divi {
-    background: linear-gradient(to right top , rgb(0, 157, 255), purple );
-}
-.sizep {
-    font-size: 1.5rem;
-}
-.sizeh {
-    font-size: 1.5rem;
+.card-list {
+  display: grid;
+  /* Columns shrink fluidly; at least 1 column on every screen */
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: clamp(12px, 2.5vw, 18px);
 }
 
+.card {
+  --hue: 240;
+  position: relative;
+  display: block;
+  min-width: 0; /* let long text wrap instead of overflowing the grid */
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  padding: clamp(18px, 3vw, 24px);
+  background: #fff;
+  border: 1px solid rgb(23 23 23 / .07);
+  border-radius: 20px;
+  box-shadow: 0 4px 18px rgb(23 23 23 / .05);
+  overflow: hidden;
+  animation: card-in .55s ease both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Thin colour line on top of each card */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, hsl(var(--hue) 85% 72%), hsl(calc(var(--hue) + 40) 85% 65%));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(-5px);
+    border-color: hsl(var(--hue) 70% 82%);
+    box-shadow: 0 16px 34px hsl(var(--hue) 80% 65% / .22);
+  }
+  .card:hover .card-avatar { transform: scale(1.08); }
+  .card:hover .card-view { transform: translateX(4px); }
+}
+
+/* Clear pressed state on touch screens */
+.card:active {
+  transform: scale(.98);
+  border-color: hsl(var(--hue) 70% 82%);
+}
+
+.card-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: clamp(44px, 12vw, 52px);
+  height: clamp(44px, 12vw, 52px);
+  margin-bottom: 16px;
+  border-radius: 50%;
+  color: hsl(var(--hue) 60% 32%);
+  background: linear-gradient(135deg, hsl(var(--hue) 90% 90%), hsl(calc(var(--hue) + 35) 90% 84%));
+  font-size: clamp(.95rem, 3vw, 1.05rem);
+  font-weight: 700;
+  transition: transform .22s ease;
+}
+
+.card h2 {
+  margin: 0;
+  font-size: clamp(1rem, 2.6vw, 1.08rem);
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -.015em;
+  overflow-wrap: anywhere;
+}
+
+.card-role {
+  margin: 6px 0 0;
+  font-size: clamp(.85rem, 2.2vw, .9rem);
+  line-height: 1.45;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.card-email {
+  display: inline-block;
+  margin-top: 14px;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: hsl(var(--hue) 90% 96%);
+  color: hsl(var(--hue) 55% 38%);
+  font-size: .82rem;
+  font-weight: 600;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: background .2s ease, transform .2s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .card-email:hover { background: hsl(var(--hue) 90% 90%); }
+}
+
+.card-view {
+  display: block;
+  margin-top: 16px;
+  min-height: 24px;
+  font-size: .85rem;
+  font-weight: 700;
+  color: hsl(var(--hue) 60% 40%);
+  transition: transform .2s ease;
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Phones: one roomy column, bigger tap targets */
+@media (max-width: 560px) {
+  .card-list { grid-template-columns: 1fr; }
+  .card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px;
+    border-radius: 18px;
+  }
+  .card-avatar { margin-bottom: 0; }
+  .card-main { min-width: 0; flex: 1; }
+  .card-email { margin-top: 8px; }
+  .card-view { margin-top: 6px; }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+  .card { gap: 12px; padding: 14px; }
+  .card-email { font-size: .78rem; padding: 4px 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .card-avatar, .card-email { animation: none; transition: none; }
+  .card:hover, .card:active { transform: none; }
+}

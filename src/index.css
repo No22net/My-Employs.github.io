@@ -1,13 +1,160 @@
-body {
-  margin: 0;
-  font-family: 'Roboto Mono', monospace;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background: linear-gradient(to left , rgb(2, 255, 213) , purple); 
-  color: yellow;
+:root {
+  --text: #171717;
+  --muted: #737373;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+* { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  font-family: "Vazirmatn", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+  color: var(--text);
+  background: linear-gradient(120deg, #f8f7ff, #eef4ff, #fff7ed, #ecfdf5);
+  background-size: 280% 280%;
+  animation: bg-drift 22s ease infinite;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg { max-width: 100%; }
+
+@keyframes bg-drift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Two very soft colour blobs, slow drift */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: .45;
+  pointer-events: none;
+}
+body::before {
+  width: min(360px, 70vw); height: min(360px, 70vw);
+  background: #c7d2fe;
+  top: -110px; left: -70px;
+  animation: drift 12s ease-in-out infinite;
+}
+body::after {
+  width: min(320px, 65vw); height: min(320px, 65vw);
+  background: #fbcfe8;
+  right: -60px; bottom: -90px;
+  animation: drift 14s ease-in-out infinite reverse;
+}
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(28px, -22px) scale(1.06); }
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  width: min(1040px, 100% - clamp(24px, 6vw, 48px));
+  margin: 0 auto;
+  padding: clamp(36px, 7vw, 64px) 0 clamp(48px, 8vw, 80px);
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: clamp(24px, 4vw, 34px);
+  animation: rise .6s ease both;
+}
+.page-header h1 {
+  margin: 0;
+  font-size: clamp(1.55rem, 5vw + 0.5rem, 2.9rem);
+  line-height: 1.15;
+  font-weight: 750;
+  letter-spacing: -.03em;
+  overflow-wrap: break-word;
+}
+.page-header h1::after {
+  content: "";
+  display: block;
+  width: clamp(40px, 10vw, 56px); height: 4px;
+  margin: 16px auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #818cf8, #f472b6, #fbbf24);
+  background-size: 200% 100%;
+  animation: bar-flow 5s linear infinite;
+}
+@keyframes bar-flow {
+  to { background-position: 200% 0; }
+}
+.page-header p {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: clamp(.88rem, 2.2vw, .95rem);
+}
+
+.search-box {
+  display: flex;
+  justify-content: center;
+  margin-bottom: clamp(28px, 5vw, 42px);
+  animation: rise .6s .08s ease both;
+}
+.search-box input {
+  width: min(480px, 100%);
+  min-height: 48px;
+  padding: 14px 22px;
+  font: inherit;
+  font-size: max(1rem, 16px); /* 16px stops iOS Safari auto-zoom on focus */
+  color: var(--text);
+  background: rgb(255 255 255 / .92);
+  border: 1px solid rgb(23 23 23 / .08);
+  border-radius: 999px;
+  outline: none;
+  box-shadow: 0 6px 24px rgb(99 102 241 / .10);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.search-box input::placeholder { color: #a3a3a3; }
+.search-box input:hover { transform: translateY(-1px); }
+.search-box input:focus-visible {
+  border-color: #818cf8;
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 4px rgb(129 140 248 / .18), 0 10px 28px rgb(99 102 241 / .14);
+}
+
+.empty {
+  padding: clamp(40px, 8vw, 64px) 16px;
+  text-align: center;
+  color: var(--muted);
+  background: rgb(255 255 255 / .9);
+  border-radius: 20px;
+  animation: rise .4s ease both;
+  overflow-wrap: break-word;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .page-header h1 { font-size: clamp(1.4rem, 7vw, 1.8rem); }
+  .search-box input { padding: 13px 18px; }
+  .empty { border-radius: 16px; }
+}
+
+/* Very small phones / landscape phones */
+@media (max-width: 360px) {
+  .page { width: calc(100% - 20px); }
+  .search-box input { padding: 12px 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body, body::before, body::after, .page-header h1::after { animation: none; }
+  .page-header, .search-box, .empty, .card { animation-duration: .01ms; }
 }

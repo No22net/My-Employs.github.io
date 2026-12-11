@@ -1,25 +1,22 @@
 import React from 'react';
 import Card from './Card';
 
-const Cardlist = ({employs})=> {
-    
+const Cardlist = ({ employs }) => {
     return (
-        <div className='divo'>
-            {employs.map((user) => {
-                return (
-                    <Card 
-                    key = {user.id}
-                    id = {user.id}
-                    name = {user.name}
-                    work = {user.work}
-                    email = {user.email}
-                    />
-                );
-            } 
-        )
-    }
+        <div className="card-list">
+            {employs.map((user, index) => (
+                <Card
+                    key={user.id}
+                    id={user.id}
+                    name={user.name}
+                    work={user.work}
+                    email={user.email}
+                    hue={(user.id * 47) % 360}
+                    index={index}
+                />
+            ))}
         </div>
-    )
-}
+    );
+};
 
 export default Cardlist;
